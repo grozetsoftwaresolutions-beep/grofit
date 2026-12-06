@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { addDays } from '@/lib/habits/domain';
 import ElectricBorder from '@/components/ElectricBorder';
+import { openAiCoachWithPrompt } from '@/lib/ai/client-storage';
 
 interface HabitItem {
   id: string;
@@ -575,6 +576,19 @@ function HabitTrackerContent() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() =>
+              openAiCoachWithPrompt(
+                'Review my habit consistency, current streaks, missed days over the last 14 days, and give practical recommendations.',
+                'habits'
+              )
+            }
+            className="kinetik-btn-dark inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-[#ff2a3b]/40 text-[#ff2a3b]"
+          >
+            <Sparkles className="h-4 w-4" /> Review My Consistency
+          </button>
+
           <button
             type="button"
             onClick={() => handleOpenReport(reportRange)}

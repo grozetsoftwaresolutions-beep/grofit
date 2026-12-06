@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { AppNavBar } from './nav-bar';
 import { STRINGS } from '@/lib/i18n/strings';
 import SwipeNavigation from '@/components/SwipeNavigation';
+import AiCoachDrawer from '@/components/AiCoachDrawer';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -24,6 +25,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
       </SwipeNavigation>
+
+      <AiCoachDrawer />
     </div>
   );
 }

@@ -22,6 +22,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { validateSets, validateReps, validateName } from '@/lib/workout/domain';
+import { openAiCoachWithPrompt } from '@/lib/ai/client-storage';
 
 interface PlanSummary {
   id: string;
@@ -715,7 +716,21 @@ export default function MyWorkoutPlanPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  openAiCoachWithPrompt(
+                    'Analyze my current workout plan: review split, muscle group balance, sets/reps volume, recovery, and any plateau or deload signals.',
+                    'workout-plan'
+                  )
+                }
+                className="kinetik-btn-dark px-3 py-1.5 text-xs font-mono inline-flex items-center gap-1.5 min-h-[38px] border-[#ff2a3b]/40 text-[#ff2a3b]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Analyze with AI</span>
+              </button>
+
               <button
                 onClick={() => {
                   setNewDayName(`Day ${currentPlan.days.length + 1}`);

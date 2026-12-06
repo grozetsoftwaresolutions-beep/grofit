@@ -23,6 +23,7 @@ import {
   HeightUnit,
   WeightUnit,
 } from '@/lib/domain/calorie-calculator';
+import { saveClientCalorieSnapshot } from '@/lib/ai/client-storage';
 
 interface CalculationResponse {
   data?: {
@@ -148,6 +149,21 @@ export default function CalorieCalculatorPage() {
         setResult(null);
       } else if (data.data) {
         setResult(data.data);
+        const weightKgNum =
+          weightUnit === 'lbs' ? Number(weightValue) * 0.45359237 : Number(weightValue);
+        const heightCmNum =
+          heightUnit === 'in' ? Number(heightValue) * 2.54 : Number(heightValue);
+        saveClientCalorieSnapshot({
+          bmrKcalPerDay: data.data.bmrKcalPerDay,
+          maintenanceKcalPerDay: data.data.maintenanceKcalPerDay,
+          targetKcalPerDay: data.data.targetKcalPerDay,
+          goal,
+          weightKg: Math.round(weightKgNum * 10) / 10,
+          heightCm: Math.round(heightCmNum * 10) / 10,
+          ageYears: Number(age),
+          activityLevel,
+          calculatedAt: new Date().toISOString(),
+        });
       }
     } catch {
       setServerError('Network error while requesting calculation. Please try again.');

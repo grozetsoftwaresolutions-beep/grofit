@@ -26,6 +26,7 @@ import {
 import { VERIFIED_FOOD_SEEDS } from '@/lib/nutrition/seed-data';
 import { getAllComputedSamplePlans, ComputedSamplePlan } from '@/lib/nutrition/sample-plans';
 import ElectricBorder from '@/components/ElectricBorder';
+import { openAiCoachWithPrompt } from '@/lib/ai/client-storage';
 
 interface FoodItem {
   id: string;
@@ -491,7 +492,20 @@ function DietFoodsContent() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() =>
+              openAiCoachWithPrompt(
+                'Analyze my nutrition and saved meal plans: check calories against my maintenance, protein sufficiency, macro balance, and any missing nutrients.',
+                'diet'
+              )
+            }
+            className="kinetik-btn-dark inline-flex w-full sm:w-auto items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider min-h-[44px] border-[#ff2a3b]/40 text-[#ff2a3b]"
+          >
+            <Sparkles className="h-4 w-4" /> Analyze Nutrition with AI
+          </button>
+
           <button
             type="button"
             id="create-meal-plan-btn"
