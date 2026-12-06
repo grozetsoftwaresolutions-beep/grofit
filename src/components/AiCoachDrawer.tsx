@@ -40,6 +40,7 @@ import type {
 } from '@/lib/ai/nutrition-balance';
 import { normalizeFoodName, resolveLocalDatePhrase } from '@/lib/ai/nutrition-balance';
 import type { MealVisionEstimate } from '@/app/api/ai/meal-vision/route';
+import MarkdownMessage from './MarkdownMessage';
 
 interface ChatMessage {
   id: string;
@@ -576,15 +577,19 @@ export default function AiCoachDrawer() {
             className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
           >
             <div
-              className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
+              className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                 msg.role === 'user'
-                  ? 'bg-[#ff2a3b] text-white font-medium'
+                  ? 'bg-[#ff2a3b] text-white font-medium whitespace-pre-wrap'
                   : msg.isError
-                    ? 'border border-red-500/40 bg-red-950/40 text-red-200'
+                    ? 'border border-red-500/40 bg-red-950/40 text-red-200 whitespace-pre-wrap'
                     : 'border border-white/10 bg-[#141414] text-white/90'
               }`}
             >
-              {msg.content}
+              {msg.role === 'assistant' && !msg.isError ? (
+                <MarkdownMessage content={msg.content} />
+              ) : (
+                msg.content
+              )}
 
               {msg.isError && msg.retryPrompt && (
                 <button

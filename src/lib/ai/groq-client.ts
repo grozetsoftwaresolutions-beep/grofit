@@ -171,53 +171,17 @@ async function callGroqChatRaw(params: {
 }
 
 /**
- * Determines whether a user question warrants live scientific/web research.
- * Avoids unnecessary searches for simple profile lookups or pure arithmetic.
+ * Determines whether a user question can benefit from live web research.
+ * Only skips trivial greetings/acknowledgements; lets GPT-OSS decide when to call browser_search.
  */
 export function needsExternalResearch(userMessage: string): boolean {
-  const lower = userMessage.toLowerCase();
-  const triggers = [
-    'research',
-    'study',
-    'studies',
-    'evidence',
-    'latest',
-    'recent',
-    'pubmed',
-    'meta-analysis',
-    'clinical',
-    'guideline',
-    'acsm',
-    'issn',
-    'nih',
-    'who',
-    'icmr',
-    'ifct',
-    'supplement',
-    'creatine',
-    'whey',
-    'caffeine',
-    'ashwagandha',
-    'omega',
-    'vitamin',
-    'electrolyte',
-    'safe',
-    'safety',
-    'side effect',
-    'dosage',
-    'recommend',
-    'optimal',
-    'hypertrophy',
-    'science',
-    'scientific',
-    'search',
-    'verify',
-    'is it true',
-    'myth',
-    'vs ',
-    'versus',
-  ];
-  return triggers.some((kw) => lower.includes(kw));
+  const cleaned = userMessage.trim().toLowerCase();
+  if (cleaned.length < 6) return false;
+  const trivial = new Set(['hi', 'hello', 'hey', 'thanks', 'thank you', 'ok', 'okay', 'cool', 'nice', 'yes', 'no']);
+  if (trivial.has(cleaned.replace(/[.!?]+$/g, ''))) {
+    return false;
+  }
+  return true;
 }
 
 /**
